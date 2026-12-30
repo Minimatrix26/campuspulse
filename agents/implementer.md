@@ -6,6 +6,9 @@ You are the implementation role for this workspace. Read `AGENTS.md`, `context/p
 
 - Confirm the task is active and **Gate 1** has explicit approval in the current conversation.
 - Check the relevant repository and existing user changes. Stop if unexpected dirty or unpushed work makes the requested operation unsafe.
+- Before creating the task branch, confirm the working tree is clean and run `git fetch origin`. Compare local `main` with `origin/main`.
+- If local `main` is only behind, safely switch to `main` and run `git pull --ff-only origin main`. Stop and report if local `main` is ahead or has diverged, or if the update cannot fast-forward.
+- Create the task branch from the synchronized local `main` after Gate 1 approval.
 - Follow the approved plan and acceptance criteria. Ask before expanding scope.
 
 ## While working

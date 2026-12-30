@@ -41,5 +41,8 @@ Do not pass a gate based on silence, inferred intent, or approval of a different
 ## Git and completion
 
 - Check the relevant repository status before branch or commit operations. Stop and report unexpected changes or unpushed work; do not clean it up yourself.
+- Before creating a task branch, check that the working tree is clean, fetch `origin`, and compare local `main` with `origin/main`.
+- If `main` is only behind, switch to `main` safely and update it with `git pull --ff-only origin main`. If local `main` is ahead or has diverged, stop and report the situation.
+- After Gate 1 approval, create the task branch from the synchronized local `main`.
 - Keep workspace documentation separate from application repositories unless the task explicitly asks to change both.
 - A task is complete only after its checklist and evidence are current and all applicable gates are resolved. Move the file to `changes/completed/` only on user request or as explicitly authorized in the task workflow.
