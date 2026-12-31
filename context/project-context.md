@@ -6,25 +6,9 @@ This file is the workspace source of truth for project-wide context; task-specif
 
 - **Project name:** CampusPulse
 - **Course / assignment:** Service-Oriented Architecture, Project 1
-- **Assignment requirements:** Secured REST API; more than two microservices; Kafka; RabbitMQ; a FaaS component; micro frontends; server-side live notifications; load balancing or scalable WebSockets; containers; UML and C4 documentation. The supplied assignment text is recorded below.
-- **Submission / evaluation constraints:** TODO
-
-## Assignment text (provided by user)
-
-1. Build a software system based on different types of services (grade S).
-   - Web server exposing secured REST services, and using internally (> 2) microservices
-     - expose a secured REST api - 1p
-     - scalability
-       - use load balancers (e.g. nginx), or use scalable web-sockets (e.g. Redis) - 1p
-     - communication
-       - use message brokers (e.g. RabbitMQ) - 1p
-       - use event streaming (e.g. Kafka) - 1p
-       - use a FaaS - 1p
-   - Web app consuming the REST services and receiving server side notifications - 1p.
-     - use micro frontend architecture - 1p
-   - Containers used to deploy the solution (e.g. docker, kubernetes) - 1p
-   - Documentation:
-     - UML, c4 models describing the system - 1p
+- **Official brief:** The complete assignment text was provided by the user and is in [assignment-brief.md](assignment-brief.md). No further changes to the brief are planned.
+- **Assignment requirements:** Secured REST API; more than two microservices; Kafka; RabbitMQ; a FaaS component; micro frontends; server-side live notifications; load balancing or scalable WebSockets; containers; UML and C4 documentation. See the [assignment brief](assignment-brief.md).
+- **Submission / evaluation constraints:** The user will present the app and project documentation. All deliverables will be in the GitHub repository. There are no additional submission rules.
 
 ## App direction
 
@@ -97,6 +81,95 @@ Record exact versions confirmed for this assignment. Do not silently substitute 
 - Nginx balances requests across Event Service instances, which share the Event Service database. Notification Service remains a single instance for WebSocket connections.
 - Start the complete system with `docker compose up --build`.
 
+## Approved frontend architecture decisions
+
+### Micro-frontend composition
+
+- Use route-based composition with Angular 22 and Nginx. Build and serve three independent frontend applications behind one Nginx entry point.
+- Event Discovery at `/events` browses published events and displays event details.
+- Organizer Management at `/organizer` creates, edits and manages events and displays attendance.
+- Student Registrations at `/my-registrations` displays registrations and waitlists and supports cancellation.
+- Reuse shared Angular libraries for authentication, navigation, styling and common components.
+- Cross-application navigation causes a full-page reload. Keycloak sessions can support continued sign-in across applications; token handling remains to be decided.
+- This approach keeps deployment independent and uses the existing Nginx infrastructure without runtime federation tooling.
+### Feature boundaries
+
+- Event Discovery supports browsing, filtering and viewing published events, and registering or joining a waitlist from event details.
+- Organizer Management supports creating drafts, editing and publishing events, changing capacity, cancelling events and viewing attendance.
+- Student Registrations displays confirmed registrations and waitlist status, and supports cancellation.
+- Shared Angular libraries provide Keycloak authentication and session handling, role-based navigation and notification UI backed by Notification Service.
+- Event Discovery owns the student-facing event details view. Organizer Management provides its own editing view.
+### Application layout and navigation
+
+- All three micro frontends use a shared Angular layout library.
+- The header includes CampusPulse branding, navigation, notifications and a user menu.
+- Student navigation includes Events and My Registrations. Organizer navigation includes Events and Organizer Management.
+- Nginx redirects `/` to `/events`.
+- Use standard links between micro frontends and Angular routing within each application.
+- No separate shell application is planned.
+### Authentication
+
+- Use Keycloak Authorization Code Flow with PKCE for all three Angular applications through a shared authentication library.
+- Keycloak handles login, logout and the existing sign-in session. Each application checks the Keycloak session and obtains its own tokens when entered.
+- Keep access tokens in memory and attach them to secured REST requests. Do not persist tokens in browser storage.
+- Use roles to control navigation and page access. Backend services independently enforce authorization.
+### REST API integration
+
+- Provide shared Angular API libraries with typed clients for Event Service, Registration Service and Notification Service.
+- Use relative `/api/v1` URLs through Nginx. An HTTP interceptor attaches Keycloak access tokens to requests for the application API.
+- Align TypeScript DTOs with backend OpenAPI contracts.
+- Handle authentication errors and Spring `ProblemDetail` responses centrally, with feature-specific messages where appropriate.
+### Live notifications
+
+- Use a shared Angular WebSocket notification library in all three applications. Connect securely after authentication and maintain one connection per application instance.
+- Show a notification bell with an unread count and live alerts for registration changes, waitlist promotions and event updates.
+- Refresh affected event or registration views when relevant updates arrive.
+- Reconnect automatically after connection loss and retrieve notification history through REST on login and reconnection.
+- Disconnect on logout and when leaving the application.
+### State management
+
+- Use Angular Signals for local state and RxJS for asynchronous operations.
+- Keep filters, forms, selected events and loading states within each micro frontend.
+- Use shared Angular services and Signals for authentication status, roles and unread notification counts.
+- Fetch server data through typed API clients and refresh affected views after mutations or WebSocket updates.
+- Backend services remain authoritative for registrations, capacity and waitlists. Reload necessary state from the backend when entering another micro frontend.
+- No dedicated global state framework is planned at this stage.
+### Shared UI and styling
+
+- Use Angular Material for forms, buttons, dialogs, tables and navigation components.
+- Maintain a shared CampusPulse theme for colors, typography and spacing.
+- Create reusable CampusPulse components for event cards, status badges and notification indicators.
+- Keep feature-specific components within their respective micro frontends.
+- Use responsive layouts, keyboard navigation and accessible form labels.
+### Frontend deployment
+
+- Build the three Angular applications independently in a Docker build stage using Node.js 22.23.4.
+- Serve their static outputs under their respective paths from one frontend Nginx container.
+- The gateway Nginx routes frontend traffic and proxies API and WebSocket requests.
+- Docker Compose starts the frontend alongside the backend infrastructure.
+- Configure SPA fallback routing for each application so deep links work on refresh.
+- Separate frontend containers can be considered later if independent deployment is needed.
+### Failure handling
+
+- Centralize technical error handling with feature-specific messages.
+- Attempt token renewal on session expiry and redirect to Keycloak if renewal fails.
+- Display field-level validation messages and explain business conflicts such as duplicate registrations or capacity changes.
+- Show a connection message for network failures and offer retries where safe. Display friendly server errors without internal details.
+- Reconnect WebSockets automatically and refresh notification history.
+- Disable submit buttons while requests are pending. Avoid automatically retrying mutations unless the backend supports safe retries.
+### Development conventions
+
+- Use one Angular workspace with three independently buildable applications under `frontend/projects/discovery/`, `frontend/projects/organizer/` and `frontend/projects/registrations/`.
+- Place shared Angular libraries under `frontend/projects/shared/`, separated by responsibility for authentication, API clients, notifications and UI.
+- Use standalone Angular components and Angular CLI for builds and development.
+- Use Prettier for formatting and ESLint for linting.
+- Provide commands to develop and build each application independently.
+### Frontend architecture documentation
+
+- Use a C4 Container diagram to show the three micro frontends, Nginx, Keycloak and backend services.
+- Use C4 Component diagrams to show shared Angular libraries and each frontend's feature components.
+- Use UML sequence diagrams for login, event registration, waitlist promotion and live notifications.
+- Use a deployment diagram to show frontend builds and Nginx in Docker Compose.
 ## Repositories and layout
 
 - **Workspace root:** `.`
@@ -116,6 +189,3 @@ Record exact versions confirmed for this assignment. Do not silently substitute 
 - **Formatting / lint commands:** TODO
 
 ## Open decisions
-
-- Micro-frontend composition approach.
-- Official assignment brief location.
