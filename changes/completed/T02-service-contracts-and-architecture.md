@@ -2,14 +2,14 @@
 
 ## Metadata
 
-- **Status:** active
+- **Status:** completed
 - **Type:** architecture
-- **Owner:** Planner / implementer after Gate 1
+- **Owner:** User and workspace agents
 - **Related requirement(s):** [Project context](../../context/project-context.md) and [assignment brief](../../context/assignment-brief.md)
 - **Related use case / workflow:** Service contracts and architecture
 - **Repository / area:** All services
 - **Branch:** `task/T02-service-contracts-and-architecture`
-- **Related issue / document:** TODO (or N/A)
+- **Related issue / document:** [PR #1](https://github.com/Minimatrix26/campuspulse/pull/1)
 
 ## Request and context
 
@@ -89,12 +89,13 @@ None.
 
 - **Decision:** approved
 - **Approval evidence / date:** User said “Ok, then the work for this task was verified, seems fine. I approve Gate 2” (2027-01-02).
-- **Commit / push details:** Approved for publication on `task/T02-service-contracts-and-architecture`. Check the branch and remote after pushing.
+- **Commit / push details:** Commit `3c9c5a6` was pushed to `origin/task/T02-service-contracts-and-architecture`. Local and upstream were synchronized after the push.
+- **Completion documentation approval:** User said “I approve commiting and pushing this documentation branch” for `docs/t02-completion` (2027-01-02).
 
 ## Gate 3 — merge
 
-- **Decision:** pending (or N/A)
-- **PR / merge details:** TODO
+- **Decision:** merged by user
+- **PR / merge details:** User confirmed merging [PR #1](https://github.com/Minimatrix26/campuspulse/pull/1) into `main`. Local merge commit `f250a16` confirms the merge of the T02 branch.
 
 ## Design decisions, alternatives, and limitations
 
@@ -104,9 +105,9 @@ None.
 
 ## Completion checklist
 
-- [ ] Acceptance criteria reviewed
-- [ ] Requested verification evidence recorded
-- [ ] Human corrections reviewed (or none)
-- [ ] Applicable approval gates resolved
-- [ ] Design decisions and limitations documented
-- [ ] Task moved to `changes/completed/` when authorized
+- [x] Acceptance criteria reviewed
+- [x] Requested verification evidence recorded
+- [x] Human corrections reviewed (or none)
+- [x] Applicable approval gates resolved
+- [x] Design decisions and limitations documented
+- [x] Task moved to `changes/completed/` when authorized
