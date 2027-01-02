@@ -23,7 +23,10 @@ Provide the local dependencies needed by the services.
 
 - Configure Compose for PostgreSQL, Kafka KRaft, RabbitMQ, Keycloak and LocalStack using approved versions.
 - Provision separate service databases and configure Keycloak roles and clients without committed secrets.
-- Document startup and local token configuration.
+- Provide a root .env.example with safe defaults and placeholders for required local variables, including LOCALSTACK_AUTH_TOKEN.
+- Exclude the local .env from Git while keeping .env.example trackable. Configure Docker Compose to consume the required environment variables.
+- Document startup, copying .env.example to .env, and configuring the LocalStack token locally without exposing it.
+- Verify Git ignores .env and that no real credentials are tracked in the configuration templates.
 
 ### Out of scope
 
@@ -33,7 +36,10 @@ Provide the local dependencies needed by the services.
 
 - [ ] Configure Compose for PostgreSQL, Kafka KRaft, RabbitMQ, Keycloak and LocalStack using approved versions.
 - [ ] Provision separate service databases and configure Keycloak roles and clients without committed secrets.
-- [ ] Document startup and local token configuration.
+- [ ] Provide a root .env.example with safe defaults and placeholders for required local variables, including LOCALSTACK_AUTH_TOKEN.
+- [ ] Exclude the local .env from Git while keeping .env.example trackable. Configure Docker Compose to consume the required environment variables.
+- [ ] Document startup, copying .env.example to .env, and configuring the LocalStack token locally without exposing it.
+- [ ] Verify Git ignores .env and that no real credentials are tracked in the configuration templates.
 - [ ] Verify the outcome. Inspect container health and connectivity, database provisioning and Keycloak login configuration.
 - [ ] After implementation, manually verify the task-specific scenarios above and record observations as passed, failed or blocked.
 - [ ] Run the automated and affected regression checks specified in the approved plan, where applicable. Record actual commands and results. Report defects with reproduction steps and reverify corrections within scope.

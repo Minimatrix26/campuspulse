@@ -23,7 +23,7 @@ Run the complete CampusPulse system from one Compose command.
 
 - Build and start all applications and infrastructure with docker compose up --build.
 - Configure Nginx routing, SPA fallback, WebSocket proxying and load balancing across two Event Service instances.
-- Document local setup and required secret configuration.
+- Document local setup and required secret configuration using the root .env.example and local .env.
 
 ### Out of scope
 
@@ -33,7 +33,8 @@ Run the complete CampusPulse system from one Compose command.
 
 - [ ] Build and start all applications and infrastructure with docker compose up --build.
 - [ ] Configure Nginx routing, SPA fallback, WebSocket proxying and load balancing across two Event Service instances.
-- [ ] Document local setup and required secret configuration.
+- [ ] Document local setup and required secret configuration using the root .env.example and local .env.
+- [ ] Verify the complete Compose deployment starts with the documented local .env configuration and that secrets are not committed.
 - [ ] Verify the outcome. Start the stack, inspect routing and both event instances, and exercise the complete campus workflow.
 - [ ] After implementation, manually verify the task-specific scenarios above and record observations as passed, failed or blocked.
 - [ ] Run the automated and affected regression checks specified in the approved plan, where applicable. Record actual commands and results. Report defects with reproduction steps and reverify corrections within scope.
