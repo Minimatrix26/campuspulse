@@ -36,6 +36,9 @@ Do not pass a gate based on silence, inferred intent, or approval of a different
 - Record commands actually run and their outcomes. Never claim a check passed if it was not run.
 - Follow the verification requested by the user and task. Do not add or run tests unless requested.
 - Record human corrections only when the user points out a problem or requests a change; preserve their meaning.
+- Independently verify the implementer's work after implementation and before declaring a task complete. Review the approved scope and acceptance criteria, exercise actual behavior including invalid and boundary cases, and inspect relevant database or messaging effects where applicable.
+- Record actual commands, observations and evidence in the task's verification log. Mark checks passed only when supported by evidence. Mark failed or blocked checks honestly, report reproduction steps for defects and reverify corrections within the approved scope.
+- If acceptance criteria or verification records are incomplete, reconstruct the checklist from the approved plan and scope, verify it directly where possible, and leave unsupported items unverified. Ask for clarification if the approved scope is unclear. Never infer approval gates or claim unrun checks passed.
 - Do not commit secrets, credentials, or local environment files.
 
 ## Git and completion
